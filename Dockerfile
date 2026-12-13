@@ -4,6 +4,9 @@
 # Build it yourself: docker build -t ghcr.io/adrielleu/taxassistus:dev .
 FROM docker.io/library/python:3.12.15-alpine3.24
 
+# Security fixes released since the base image. The app is standard library only, so pip goes.
+RUN apk upgrade --no-cache && python3 -m pip uninstall -y pip
+
 # A plain user: no root, no shell login, no home folder
 RUN addgroup -g 1000 taxassist && adduser -u 1000 -G taxassist -D -H -s /sbin/nologin taxassist
 
