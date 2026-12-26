@@ -38,7 +38,7 @@ jobs:
       has_key: ${{ steps.due.outputs.has_key }}
       as_of: ${{ steps.due.outputs.as_of }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: due
         env:
           AS_OF: ${{ inputs.as_of }}
@@ -58,7 +58,7 @@ jobs:
             echo "has_key=$HAS_KEY"
             echo "as_of=$as_of"
           } >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: due
           path: |
@@ -78,11 +78,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: due
-      - uses: anthropics/claude-code-action@v1
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ github.token }}
@@ -119,7 +119,7 @@ jobs:
             7. Write rates-pr.md: a short summary for the reviewer. One table row per state-year
                (what changed, verified or still pending, the next check date, source links), then
                anything a person should double-check.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: research
           path: |
@@ -134,8 +134,8 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: research
           path: ${{ runner.temp }}/research
@@ -158,7 +158,7 @@ jobs:
           printf '\n\n---\nOpened by the State tax rates re-check workflow. It never approves or merges: a person reviews every changed row against its Source URL, then approves and merges.\n' >> "$RUNNER_TEMP/body.md"
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - if: steps.verify.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           add-paths: state_tax_rates.csv
           branch: automation/state-rates-recheck
@@ -175,7 +175,7 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: due
       - env:
